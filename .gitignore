@@ -13,3 +13,6 @@ npm-debug.log*
 # Environment
 .env
 .env.local
+
+# Trae 临时文件
+.trae-html-share-packages/
