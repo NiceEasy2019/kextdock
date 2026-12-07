@@ -394,6 +394,209 @@ const DRIVER_DATA = [
     url: "https://dortania.github.io/",
     source: "Dortania",
     category: "misc"
+  },
+
+  // ===== 引导器 (Bootloaders) =====
+  {
+    name: "Clover",
+    description: "老牌 UEFI 引导器，对 Legacy BIOS 机型仍有实用价值，通过 Clover Configurator 图形化配置。",
+    url: "https://github.com/CloverHackyColor/CloverBootloader",
+    source: "CloverHackyColor",
+    category: "boot"
+  },
+  {
+    name: "OCLP-Mod",
+    description: "OpenCore Legacy Patcher 国内常用分支，额外集成 Intel 无线、AppleHDA 等补丁包，开箱即用。",
+    url: "https://github.com/laobamac/OCLP-Mod",
+    source: "laobamac",
+    category: "boot"
+  },
+  {
+    name: "OpCore Simplify",
+    description: "读取硬件报告后自动生成整套 OpenCore EFI 配置，适合快速起盘、节省手动编写时间。",
+    url: "https://github.com/lzhoang2801/OpCore-Simplify",
+    source: "lzhoang2801",
+    category: "boot"
+  },
+
+  // ===== 配置工具 (Config.plist Editors) =====
+  {
+    name: "ProperTree",
+    description: "跨平台 plist 编辑器，带 OpenCore 快照功能，编辑 Kext 列表与启动参数最稳妥。",
+    url: "https://github.com/corpnewt/ProperTree",
+    source: "corpnewt",
+    category: "config"
+  },
+  {
+    name: "OCAT (OCAuxiliaryTools)",
+    description: "图形化 OpenCore 配置工具，支持一键升级 OC 与 Kext、挂载 ESP，跨平台使用。",
+    url: "https://github.com/ic005k/OCAuxiliaryTools",
+    source: "ic005k",
+    category: "config"
+  },
+  {
+    name: "OpenCore Configurator",
+    description: "图形化配置 OpenCore，注意 OCC 版本与 OC 版本错配可能写坏 config.plist；原作者站点已下线。",
+    url: "https://mackie100.github.io/",
+    source: "mackie100",
+    category: "config"
+  },
+  {
+    name: "PlistEdit Pro",
+    description: "老牌商业 plist 编辑器，界面专业，适合精细编辑复杂配置文件。",
+    url: "https://www.fatcatsoftware.com/plisteditpro/",
+    source: "fatcatsoftware",
+    category: "config"
+  },
+  {
+    name: "ocvalidate",
+    description: "OpenCore 官方配置校验工具，位于 OpenCorePkg 的 Utilities 目录，每次修改 config.plist 后必跑一遍。",
+    url: "https://github.com/acidanthera/OpenCorePkg",
+    source: "acidanthera",
+    category: "config"
+  },
+
+  // ===== 硬件探测与调试 (Hardware Debug) =====
+  {
+    name: "Hackintool",
+    description: "全能黑苹果工具，涵盖 PCI、核显缓冲帧、音频 layout、EDID、USB 定制、Kext 版本一览，必备。",
+    url: "https://github.com/headkaze/Hackintool",
+    source: "headkaze",
+    category: "debug"
+  },
+  {
+    name: "IORegistryExplorer",
+    description: "查看 IOReg 树的必备工具，排查驱动与设备匹配问题全靠它，亦有第三方打包版。",
+    url: "https://github.com/utopia-team/IORegistryExplorer",
+    source: "utopia-team",
+    category: "debug"
+  },
+  {
+    name: "DarwinDumper",
+    description: "一键 dump ACPI、EDID、ioreg、Kext 列表，整理求助信息时打包发送，原 black-dragon74 仓库已迁移至此。",
+    url: "https://github.com/Duriorc/darwindumper",
+    source: "Duriorc",
+    category: "debug"
+  },
+  {
+    name: "gfxutil",
+    description: "查询设备路径（如 PciRoot(0x0)/Pci(0x2,0x0)），用于核显、声卡等设备路径配置。",
+    url: "https://github.com/acidanthera/gfxutil",
+    source: "acidanthera",
+    category: "debug"
+  },
+  {
+    name: "GenSMBIOS",
+    description: "生成机型 SMBIOS 三码，用于 iServices、iMessage、FaceTime 相关配置，附带 macserial。",
+    url: "https://github.com/corpnewt/GenSMBIOS",
+    source: "corpnewt",
+    category: "debug"
+  },
+  {
+    name: "HWMonitorSMC2",
+    description: "温度、风扇、电压监控工具，配合 VirtualSMC 使用，提供硬件传感器读取。",
+    url: "https://github.com/CloverHackyColor/HWMonitorSMC2",
+    source: "CloverHackyColor",
+    category: "debug"
+  },
+
+  // ===== ACPI / SSDT (ACPI & SSDT) =====
+  {
+    name: "MaciASL",
+    description: "DSDT/SSDT 编辑与编译工具，内置 iasl 编译器，黑苹果 ACPI 补丁主力工具。",
+    url: "https://github.com/acidanthera/MaciASL",
+    source: "acidanthera",
+    category: "acpi"
+  },
+  {
+    name: "acpica (iasl)",
+    description: "ACPI 编译器命令行工具，用于脚本化编译与反编译 DSDT/SSDT，MaciASL 底层即调用它。",
+    url: "https://github.com/acpica/acpica",
+    source: "acpica",
+    category: "acpi"
+  },
+  {
+    name: "SSDTTime",
+    description: "自动生成 SSDT-EC、SSDT-USBX、SSDT-PLUG、SSDT-AWAC、SSDT-RHUB 等常用 ACPI 补丁。",
+    url: "https://github.com/corpnewt/SSDTTime",
+    source: "corpnewt",
+    category: "acpi"
+  },
+  {
+    name: "Laptop-DSDT-Patch",
+    description: "老笔记本 DSDT 补丁仓库，涵盖电池、亮度、USB 等修复，已停更但补丁仍可参考套用。",
+    url: "https://github.com/RehabMan/Laptop-DSDT-Patch",
+    source: "RehabMan",
+    category: "acpi"
+  },
+
+  // ===== 显示与 HiDPI (Display & HiDPI) =====
+  {
+    name: "one-key-hidpi",
+    description: "脚本化一键开启 macOS HiDPI，自动注入显示器 EDID 覆盖，低分屏获得清晰界面。",
+    url: "https://github.com/xzhih/one-key-hidpi",
+    source: "xzhih",
+    category: "display"
+  },
+  {
+    name: "BetterDisplay",
+    description: "图形化 HiDPI、虚拟屏与 EDID 覆盖工具，支持外接显示器管理，比脚本方案更直观省事。",
+    url: "https://github.com/waydabber/BetterDisplay",
+    source: "waydabber",
+    category: "display"
+  },
+  {
+    name: "RDM",
+    description: "老牌分辨率切换工具，可在菜单栏快速切换外接显示器分辨率与 HiDPI 模式。",
+    url: "https://github.com/avibrazil/RDM",
+    source: "avibrazil",
+    category: "display"
+  },
+  {
+    name: "patch-edid.rb",
+    description: "Ruby 脚本，根据显示器参数生成 EDID 覆盖 plist，用于自定义显示配置。",
+    url: "https://gist.github.com/ejdyksen/8302862",
+    source: "ejdyksen",
+    category: "display"
+  },
+
+  // ===== 安装介质与工具 (Installation & Tools) =====
+  {
+    name: "gibMacOS",
+    description: "直接从 Apple 服务器拉取 macOS 安装包与恢复镜像，免去到处寻找 DMG 的麻烦。",
+    url: "https://github.com/corpnewt/gibMacOS",
+    source: "corpnewt",
+    category: "install"
+  },
+  {
+    name: "BalenaEtcher",
+    description: "跨平台写盘工具，将镜像安全写入 U 盘或 SD 卡，界面简洁易用。",
+    url: "https://etcher.balena.io/",
+    source: "balena",
+    category: "install"
+  },
+  {
+    name: "Rufus",
+    description: "Windows 写盘工具，制作 OC 引导盘需选择 FAT32 格式，也可用于制作安装盘。",
+    url: "https://rufus.ie/",
+    source: "rufus",
+    category: "install"
+  },
+  {
+    name: "MacKernelSDK",
+    description: "编译黑苹果 Kext 时必需的头文件与 SDK，acidanthera 系列 Kext 编译依赖。",
+    url: "https://github.com/acidanthera/MacKernelSDK",
+    source: "acidanthera",
+    category: "install"
+  },
+
+  // ===== 资料文档 (Documentation) =====
+  {
+    name: "Dortania OpenCore Install Guide",
+    description: "目前最靠谱的完整 OpenCore 黑苹果安装教程，涵盖配置、安装到修复全流程，官方维护。",
+    url: "https://dortania.github.io/OpenCore-Install-Guide/",
+    source: "Dortania",
+    category: "docs"
   }
 ];
 
@@ -405,7 +608,13 @@ const CATEGORY_NAMES = {
   usb: "USB",
   input: "输入设备",
   storage: "存储",
-  boot: "引导",
+  boot: "引导器",
+  config: "配置工具",
+  debug: "硬件探测与调试",
+  acpi: "ACPI / SSDT",
+  display: "显示与 HiDPI",
+  install: "安装介质与工具",
+  docs: "资料文档",
   misc: "其他"
 };
 
@@ -418,5 +627,11 @@ const CATEGORY_TAG_CLASS = {
   input: "tag-input",
   storage: "tag-storage",
   boot: "tag-boot",
+  config: "tag-config",
+  debug: "tag-debug",
+  acpi: "tag-acpi",
+  display: "tag-display",
+  install: "tag-install",
+  docs: "tag-docs",
   misc: "tag-misc"
 };
