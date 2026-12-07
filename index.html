@@ -62,8 +62,14 @@
 
     <!-- 来源统计 -->
     <section class="source-stats">
-      <h2 class="source-stats-title">驱动来源统计</h2>
-      <div class="source-stats-list" id="sourceStatsList">
+      <div class="source-stats-header">
+        <h2 class="source-stats-title">驱动来源统计</h2>
+        <button type="button" class="source-stats-toggle" id="sourceStatsToggle" aria-expanded="false" aria-controls="sourceStatsList">
+          <span class="toggle-label">展开明细</span>
+          <span class="toggle-arrow" aria-hidden="true">▾</span>
+        </button>
+      </div>
+      <div class="source-stats-list" id="sourceStatsList" hidden>
         <!-- 来源统计由 JS 动态生成 -->
       </div>
     </section>

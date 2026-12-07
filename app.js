@@ -27,6 +27,7 @@
     const total = DRIVER_DATA.length;
     const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
 
+    container.innerHTML = "";
     const fragment = document.createDocumentFragment();
     entries.forEach((entry) => {
       const source = entry[0];
@@ -55,6 +56,29 @@
     });
 
     container.appendChild(fragment);
+  }
+
+  // ===== 来源统计折叠切换 =====
+  function setupSourceStatsToggle() {
+    const toggle = document.getElementById("sourceStatsToggle");
+    const list = document.getElementById("sourceStatsList");
+    if (!toggle || !list) return;
+
+    const label = toggle.querySelector(".toggle-label");
+
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      if (expanded) {
+        list.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      } else {
+        list.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+      }
+      if (label) {
+        label.textContent = expanded ? "展开明细" : "收起明细";
+      }
+    });
   }
 
   // ===== 渲染分类按钮 =====
@@ -184,4 +208,5 @@
   renderSourceStats();
   renderFilters();
   render();
+  setupSourceStatsToggle();
 })();

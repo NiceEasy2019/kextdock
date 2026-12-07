@@ -124,6 +124,48 @@ const DRIVER_DATA = [
     source: "jwise",
     category: "network"
   },
+  {
+    name: "IntelMausi",
+    description: "Intel 有线网卡驱动，支持 82578/82579、I217、I218、I219 全系（含 Cannon Point 的 I219-V13～V19），GPLv2，当前 1.0.x。注意不含 I210/I211/I225，这是最易混淆之处。",
+    url: "https://github.com/acidanthera/IntelMausi",
+    source: "acidanthera",
+    category: "network"
+  },
+  {
+    name: "IntelMausiEthernet (Mieze)",
+    description: "IntelMausi 的维护分支，3.0.0 增加 AppleVTD 支持（Tahoe 必需）、TSOv4/v6 及 500/600 系 I219。VT-d 开启或新平台 I219 建议直接使用此分支。",
+    url: "https://github.com/Mieze/IntelMausiEthernet",
+    source: "Mieze",
+    category: "network"
+  },
+  {
+    name: "AppleIGB",
+    description: "I210/I211/I350/82575/82576 的 igb 族驱动，采用 ayushere 维护分支（原作者仓库已归档、Tahoe 不兼容）。部分板子需加 e1000=0，X570/TRX40 曾有断流问题。",
+    url: "https://github.com/ayushere/AppleIGB",
+    source: "ayushere",
+    category: "network"
+  },
+  {
+    name: "AppleIGC",
+    description: "I225-V/I226-V 的 2.5G 驱动，要求 macOS 10.15+。配置要点：boot-args 加 e1000=0、Kernel→Quirks→DisableIOMapper 设为 false、按系统版本设 MinKernel，改完 Reset NVRAM。Tahoe 下已知会随机内核崩溃（M_PKTHDR 断言失败），可用社区修复分支。",
+    url: "https://github.com/SongXiaoXi/AppleIGC",
+    source: "SongXiaoXi",
+    category: "network"
+  },
+  {
+    name: "AppleIntelI210Ethernet",
+    description: "macOS 原生驱动，认 I210（pci8086,1533）与 I225LM（pci8086,15f2）。macOS 13 起被 DriverKit 的 DEXT 取代，老平台需沿用旧 kext；I226-V 或不满足 VT-d 的改用 AppleIGC。",
+    url: "https://dortania.github.io/OpenCore-Install-Guide/ktext.html",
+    source: "Dortania",
+    category: "network"
+  },
+  {
+    name: "IntelLucy",
+    description: "X520/X540/X550/82598 的 10G 以太网驱动，支持 9000 字节巨帧、WoL、VLAN 硬件标记、TCP/UDP 校验和与 LRO，兼容 AppleVTD 且关闭 VT-d 也能工作，GPLv2。",
+    url: "https://github.com/Mieze/IntelLucy",
+    source: "Mieze",
+    category: "network"
+  },
 
   // ===== 显卡 (GPU) =====
   {
