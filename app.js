@@ -13,6 +13,50 @@
   let currentCategory = "all";
   let currentSearch = "";
 
+  // ===== 渲染来源统计 =====
+  function renderSourceStats() {
+    const container = document.getElementById("sourceStatsList");
+    if (!container) return;
+
+    const counts = {};
+    DRIVER_DATA.forEach((item) => {
+      const source = item.source;
+      counts[source] = (counts[source] || 0) + 1;
+    });
+
+    const total = DRIVER_DATA.length;
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+    const fragment = document.createDocumentFragment();
+    entries.forEach((entry) => {
+      const source = entry[0];
+      const count = entry[1];
+      const percent = total ? Math.round((count / total) * 100) : 0;
+
+      const row = document.createElement("div");
+      row.className = "source-stat-row";
+      row.innerHTML =
+        '<div class="source-stat-head">' +
+        '  <span class="source-stat-name">' +
+        escapeHtml(source) +
+        "</span>" +
+        '  <span class="source-stat-count">' +
+        count +
+        ' <em>' +
+        percent +
+        "%</em></span>" +
+        "</div>" +
+        '<div class="source-stat-bar">' +
+        '  <span class="source-stat-fill" style="width:' +
+        percent +
+        '%"></span>' +
+        "</div>";
+      fragment.appendChild(row);
+    });
+
+    container.appendChild(fragment);
+  }
+
   // ===== 渲染分类按钮 =====
   function renderFilters() {
     const categories = Object.keys(CATEGORY_NAMES);
@@ -137,6 +181,7 @@
 
   // ===== 初始化 =====
   document.getElementById("year").textContent = new Date().getFullYear();
+  renderSourceStats();
   renderFilters();
   render();
 })();
