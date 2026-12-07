@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黑苹果驱动链接集 · KextDock</title>
+  <meta name="description" content="收集整理黑苹果(Hackintosh)相关的驱动、Kext 链接资源，涵盖声卡、网卡、显卡、USB 等分类。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🧩</span>
+        <span class="logo-text">KextDock</span>
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link active">驱动链接</a>
+        <a href="#about" class="nav-link">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">黑苹果驱动链接集</h1>
+      <p class="hero-subtitle">整理收集黑苹果相关的驱动与 Kext 资源链接，按类别分类，方便快速查找。</p>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索驱动名称、关键词或链接…" aria-label="搜索驱动链接">
+        <span class="search-icon">🔍</span>
+      </div>
+    </section>
+
+    <!-- 筛选区 -->
+    <section class="filters" id="filters">
+      <button class="filter-btn active" data-category="all">全部</button>
+      <!-- 分类按钮由 JS 动态生成 -->
+    </section>
+
+    <!-- 统计信息 -->
+    <section class="stats">
+      <span id="resultCount">共 0 条链接</span>
+    </section>
+
+    <!-- 链接列表 -->
+    <section class="links-grid" id="linksGrid">
+      <!-- 卡片由 JS 动态生成 -->
+    </section>
+
+    <!-- 空状态 -->
+    <div class="empty-state" id="emptyState" hidden>
+      <p>没有找到匹配的驱动链接。</p>
+    </div>
+
+    <!-- 关于 -->
+    <section class="about" id="about">
+      <h2>关于本站</h2>
+      <p>本站收集整理黑苹果（Hackintosh）相关的驱动与 Kext 资源链接，仅供学习交流使用。所有链接均指向原始发布页面，使用前请自行确认来源及安全性。</p>
+      <p>如发现链接失效或有好的资源推荐，欢迎补充。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> KextDock · 黑苹果驱动链接集 · 仅供学习交流</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
